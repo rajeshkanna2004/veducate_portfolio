@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Veducate — Campus to Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Film Grain Overlay -->
+<div class="grain"></div>
+
+<!-- Minimal Header -->
+<header class="header">
+  <div class="header-left">
+    <button class="info-btn" id="infoBtn"><i>i</i></button>
+  </div>
+  <div class="header-center">VEDUCATE</div>
+  <div class="header-right">
+    <button class="sound-btn" id="soundBtn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Chapter Indicator -->
+<div class="chapter-indicator" id="chapterIndicator">
+  <svg class="chapter-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1"/><circle class="chapter-progress" cx="30" cy="30" r="28" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="176" stroke-dashoffset="176"/></svg>
+  <span class="chapter-num" id="chapterNum">1</span>
+</div>
+
+<!-- Scroll Container -->
+<div class="scroll-container" id="scrollContainer">
+
+  <!-- Chapter 1: The Problem -->
+  <section class="chapter" data-chapter="1">
+    <div class="chapter-bg">
+      <img src="disengaged_classroom.png" alt="" class="bg-img">
+      <div class="bg-overlay dark-overlay"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter One</p>
+        <h1 class="display-heading">The Silent<br>Crisis</h1>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Every year, 1.5 million engineering students<br>graduate across India.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Most will leave with a degree.<br>Few will leave with a career.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Outdated classrooms. Disengaged students.<br>A system designed for attendance — not outcomes.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: The Gap -->
+  <section class="chapter" data-chapter="2">
+    <div class="chapter-bg">
+      <div class="bg-gradient gap-gradient"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter Two</p>
+        <h1 class="display-heading">The Widening<br>Gap</h1>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text center-text">Colleges teach theory.<br>Industry demands application.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <div class="stat-display">
+          <span class="stat-number">67%</span>
+          <span class="stat-desc">of engineering graduates are<br>not employable in any sector.</span>
+        </div>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text center-text">The result — low placement rates,<br>lost potential, and institutions<br>struggling to stay relevant.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: The Arrival -->
+  <section class="chapter" data-chapter="3">
+    <div class="chapter-bg">
+      <div class="bg-gradient arrival-gradient"></div>
+      <div class="floating-particles" id="arrivalParticles"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter Three</p>
+        <h1 class="display-heading grand">Veducate</h1>
+        <p class="subtitle-text">Campus to Career Ecosystem</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text center-text">A complete transformation — not a tool,<br>but an ecosystem that reimagines how<br>engineering education connects to employment.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 4: AI Platform -->
+  <section class="chapter" data-chapter="4">
+    <div class="chapter-bg">
+      <img src="modern_dashboard.png" alt="" class="bg-img">
+      <div class="bg-overlay blue-overlay"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter Four</p>
+        <h1 class="display-heading">Intelligent<br>Learning</h1>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">AI-powered coding practice with instant feedback.<br>Auto-grading that frees faculty to teach, not evaluate.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Real-time dashboards that reveal<br>every student's journey — and every<br>opportunity to intervene.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 5: Immersive Labs -->
+  <section class="chapter" data-chapter="5">
+    <div class="chapter-bg">
+      <img src="immersive_lab.png" alt="" class="bg-img">
+      <div class="bg-overlay teal-overlay"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter Five</p>
+        <h1 class="display-heading">Beyond<br>Textbooks</h1>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">See inside a jet engine. Explore a transformer.<br>Interact with engineering at a molecular level.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Immersive digital models that make<br>complex concepts tangible, visual,<br>and unforgettable.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 6: Transformation -->
+  <section class="chapter" data-chapter="6">
+    <div class="chapter-bg">
+      <img src="student_placement.png" alt="" class="bg-img">
+      <div class="bg-overlay warm-overlay"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter Six</p>
+        <h1 class="display-heading">The<br>Transformation</h1>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Confident students walk into interviews.<br>Not hoping — prepared.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text left-text">Student profiles. Managed internships.<br>Direct access to recruiters who are<br>actively hiring.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 7: Outcomes -->
+  <section class="chapter" data-chapter="7">
+    <div class="chapter-bg">
+      <img src="celebrating_students.png" alt="" class="bg-img">
+      <div class="bg-overlay golden-overlay"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="chapter-label">Chapter Seven</p>
+        <h1 class="display-heading">Measured in<br>Outcomes</h1>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <div class="outcomes-row">
+          <div class="outcome"><span class="outcome-num">3×</span><span class="outcome-label">Placement<br>Improvement</span></div>
+          <div class="outcome"><span class="outcome-num">Zero</span><span class="outcome-label">Infrastructure<br>Burden</span></div>
+          <div class="outcome"><span class="outcome-num">100%</span><span class="outcome-label">Measurable<br>ROI</span></div>
+        </div>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <p class="body-text center-text">Hardware provided on a managed model.<br>No risk. Only results.</p>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 8: CTA -->
+  <section class="chapter chapter-final" data-chapter="8">
+    <div class="chapter-bg">
+      <img src="campus_transformation.png" alt="" class="bg-img">
+      <div class="bg-overlay final-overlay"></div>
+      <div class="floating-particles" id="ctaParticles"></div>
+    </div>
+    <div class="chapter-content">
+      <div class="spacer"></div>
+      <div class="narrative-block" data-anim="fade">
+        <h1 class="display-heading grand">Every student<br>deserves a career.</h1>
+        <p class="body-text center-text" style="margin-top:30px">Not just a degree.</p>
+      </div>
+      <div class="spacer-sm"></div>
+      <div class="narrative-block" data-anim="fade">
+        <div class="cta-block">
+          <p class="cta-tagline">Veducate transforms traditional education<br>into an outcome-driven placement ecosystem.</p>
+          <div class="cta-divider"></div>
+          <a href="#" class="cta-button">Start with a Pilot. See Real Results.</a>
+          <p class="cta-url">veducate.com</p>
+        </div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Info Modal -->
+<div class="info-modal" id="infoModal">
+  <div class="info-content">
+    <button class="info-close" id="infoClose">✕</button>
+    <h2>About Veducate</h2>
+    <p>Veducate is a campus-to-career ecosystem designed for engineering colleges. It combines AI-powered learning, immersive engineering labs, and a complete career ecosystem to transform student placement outcomes.</p>
+    <br>
+    <p><a href="mailto:hello@veducate.com">hello@veducate.com</a></p>
+  </div>
+</div>
+
+<script>
+// ========== PARTICLES ==========
+function createParticles(id, n) {
+  var c = document.getElementById(id); if (!c) return;
+  for (var i = 0; i < n; i++) {
+    var p = document.createElement('div'); p.className = 'fp';
+    p.style.left = Math.random()*100+'%'; p.style.top = (40+Math.random()*60)+'%';
+    p.style.animationDelay = Math.random()*10+'s'; p.style.animationDuration = (8+Math.random()*6)+'s';
+    p.style.width = p.style.height = (2+Math.random()*3)+'px'; c.appendChild(p);
+  }
+}
+createParticles('arrivalParticles', 25);
+createParticles('ctaParticles', 25);
+
+// ========== SCROLL ANIMATIONS ==========
+var blocks = document.querySelectorAll('.narrative-block');
+var chapters = document.querySelectorAll('.chapter');
+var chapterNumEl = document.getElementById('chapterNum');
+var chapterProgressEl = document.querySelector('.chapter-progress');
+var totalCh = chapters.length;
+var circ = 2 * Math.PI * 28;
+
+function updateBlocks() {
+  var vh = window.innerHeight;
+  for (var i = 0; i < blocks.length; i++) {
+    var r = blocks[i].getBoundingClientRect();
+    if (r.top < vh*0.78 && r.bottom > vh*0.15) {
+      blocks[i].classList.add('visible'); blocks[i].classList.remove('exiting');
+    } else if (r.bottom <= vh*0.15) {
+      blocks[i].classList.remove('visible'); blocks[i].classList.add('exiting');
+    } else {
+      blocks[i].classList.remove('visible','exiting');
+    }
+  }
+}
+
+function updateChapter() {
+  var cur = 1;
+  for (var i = 0; i < chapters.length; i++) {
+    if (chapters[i].getBoundingClientRect().top < window.innerHeight*0.5) cur = i+1;
+  }
+  chapterNumEl.textContent = cur;
+  chapterProgressEl.style.strokeDashoffset = circ - (cur/totalCh)*circ;
+}
+
+function updateKB() {
+  for (var i = 0; i < chapters.length; i++) {
+    var r = chapters[i].getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) chapters[i].classList.add('in-view');
+    else chapters[i].classList.remove('in-view');
+  }
+}
+
+var ticking = false;
+window.addEventListener('scroll', function() {
+  if (!ticking) { requestAnimationFrame(function() { updateBlocks(); updateChapter(); updateKB(); ticking=false; }); ticking=true; }
+});
+updateBlocks(); updateChapter(); updateKB();
+
+// ========== INFO MODAL ==========
+document.getElementById('infoBtn').addEventListener('click', function() { document.getElementById('infoModal').classList.add('open'); });
+document.getElementById('infoClose').addEventListener('click', function() { document.getElementById('infoModal').classList.remove('open'); });
+document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+
+// ========== AUTO-SCROLL ==========
+var autoOn = false, autoRAF = null, speed = 0.8;
+
+// Create play/pause button
+var btn = document.createElement('button');
+btn.id = 'autoPlayBtn';
+btn.innerHTML = '<svg class="pi" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><svg class="pa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="4" width="4" height="16"/><rect x="15" y="4" width="4" height="16"/></svg>';
+btn.style.cssText = 'position:fixed;bottom:40px;right:40px;z-index:100;width:56px;height:56px;border-radius:50%;border:1px solid rgba(212,175,55,0.4);background:rgba(10,10,10,0.7);backdrop-filter:blur(10px);color:#D4AF37;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.4s ease;';
+document.body.appendChild(btn);
+
+function goScroll() {
+  autoOn = true;
+  btn.querySelector('.pi').style.display = 'none';
+  btn.querySelector('.pa').style.display = 'block';
+  function step() {
+    if (!autoOn) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= max - 2) { noScroll(); return; }
+    window.scrollBy(0, speed);
+    autoRAF = requestAnimationFrame(step);
+  }
+  autoRAF = requestAnimationFrame(step);
+}
+
+function noScroll() {
+  autoOn = false;
+  btn.querySelector('.pi').style.display = 'block';
+  btn.querySelector('.pa').style.display = 'none';
+  if (autoRAF) { cancelAnimationFrame(autoRAF); autoRAF = null; }
+}
+
+function toggle() { if (autoOn) noScroll(); else goScroll(); }
+
+btn.addEventListener('click', toggle);
+window.addEventListener('wheel', function() { if (autoOn) noScroll(); }, {passive:true});
+window.addEventListener('touchmove', function() { if (autoOn) noScroll(); }, {passive:true});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('infoModal').classList.remove('open');
+  if (e.key === ' ') { e.preventDefault(); toggle(); }
+});
+
+// Auto-start after 3 seconds
+setTimeout(function() { if (window.scrollY < 10) goScroll(); }, 3000);
+console.log('Veducate auto-scroll loaded successfully');
+</script>
+</body>
+</html>

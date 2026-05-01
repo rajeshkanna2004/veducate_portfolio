@@ -3,363 +3,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Veducate — Campus to Career</title>
+<title>Veducate — Transform Your Campus Into a Placement Powerhouse</title>
+<meta name="description" content="Veducate is a campus-to-career ecosystem that improves engineering college placement rates through AI-powered learning, immersive labs, and direct recruiter access.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Film Grain Overlay -->
-<div class="grain"></div>
 
-<!-- Minimal Header -->
-<header class="header">
-  <div class="header-left">
-    <button class="info-btn" id="infoBtn"><i>i</i></button>
-  </div>
-  <div class="header-center">VEDUCATE</div>
-  <div class="header-right">
-    <button class="sound-btn" id="soundBtn">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+<!-- ===== NAVBAR ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-v">V</span>educate
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#problem">Why Veducate</a>
+      <a href="#solution">Platform</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#pilot">Get Started</a>
+    </div>
+    <a href="#pilot" class="nav-cta">Request Demo</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
     </button>
   </div>
-</header>
+</nav>
 
-<!-- Chapter Indicator -->
-<div class="chapter-indicator" id="chapterIndicator">
-  <svg class="chapter-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1"/><circle class="chapter-progress" cx="30" cy="30" r="28" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="176" stroke-dashoffset="176"/></svg>
-  <span class="chapter-num" id="chapterNum">1</span>
-</div>
-
-<!-- Scroll Container -->
-<div class="scroll-container" id="scrollContainer">
-
-  <!-- Chapter 1: The Problem -->
-  <section class="chapter" data-chapter="1">
-    <div class="chapter-bg">
-      <img src="disengaged_classroom.png" alt="" class="bg-img">
-      <div class="bg-overlay dark-overlay"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter One</p>
-        <h1 class="display-heading">The Silent<br>Crisis</h1>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Every year, 1.5 million engineering students<br>graduate across India.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Most will leave with a degree.<br>Few will leave with a career.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Outdated classrooms. Disengaged students.<br>A system designed for attendance — not outcomes.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 2: The Gap -->
-  <section class="chapter" data-chapter="2">
-    <div class="chapter-bg">
-      <div class="bg-gradient gap-gradient"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter Two</p>
-        <h1 class="display-heading">The Widening<br>Gap</h1>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text center-text">Colleges teach theory.<br>Industry demands application.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <div class="stat-display">
-          <span class="stat-number">67%</span>
-          <span class="stat-desc">of engineering graduates are<br>not employable in any sector.</span>
-        </div>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text center-text">The result — low placement rates,<br>lost potential, and institutions<br>struggling to stay relevant.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 3: The Arrival -->
-  <section class="chapter" data-chapter="3">
-    <div class="chapter-bg">
-      <div class="bg-gradient arrival-gradient"></div>
-      <div class="floating-particles" id="arrivalParticles"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter Three</p>
-        <h1 class="display-heading grand">Veducate</h1>
-        <p class="subtitle-text">Campus to Career Ecosystem</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text center-text">A complete transformation — not a tool,<br>but an ecosystem that reimagines how<br>engineering education connects to employment.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 4: AI Platform -->
-  <section class="chapter" data-chapter="4">
-    <div class="chapter-bg">
-      <img src="modern_dashboard.png" alt="" class="bg-img">
-      <div class="bg-overlay blue-overlay"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter Four</p>
-        <h1 class="display-heading">Intelligent<br>Learning</h1>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">AI-powered coding practice with instant feedback.<br>Auto-grading that frees faculty to teach, not evaluate.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Real-time dashboards that reveal<br>every student's journey — and every<br>opportunity to intervene.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 5: Immersive Labs -->
-  <section class="chapter" data-chapter="5">
-    <div class="chapter-bg">
-      <img src="immersive_lab.png" alt="" class="bg-img">
-      <div class="bg-overlay teal-overlay"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter Five</p>
-        <h1 class="display-heading">Beyond<br>Textbooks</h1>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">See inside a jet engine. Explore a transformer.<br>Interact with engineering at a molecular level.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Immersive digital models that make<br>complex concepts tangible, visual,<br>and unforgettable.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 6: Transformation -->
-  <section class="chapter" data-chapter="6">
-    <div class="chapter-bg">
-      <img src="student_placement.png" alt="" class="bg-img">
-      <div class="bg-overlay warm-overlay"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter Six</p>
-        <h1 class="display-heading">The<br>Transformation</h1>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Confident students walk into interviews.<br>Not hoping — prepared.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text left-text">Student profiles. Managed internships.<br>Direct access to recruiters who are<br>actively hiring.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 7: Outcomes -->
-  <section class="chapter" data-chapter="7">
-    <div class="chapter-bg">
-      <img src="celebrating_students.png" alt="" class="bg-img">
-      <div class="bg-overlay golden-overlay"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="chapter-label">Chapter Seven</p>
-        <h1 class="display-heading">Measured in<br>Outcomes</h1>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <div class="outcomes-row">
-          <div class="outcome"><span class="outcome-num">3×</span><span class="outcome-label">Placement<br>Improvement</span></div>
-          <div class="outcome"><span class="outcome-num">Zero</span><span class="outcome-label">Infrastructure<br>Burden</span></div>
-          <div class="outcome"><span class="outcome-num">100%</span><span class="outcome-label">Measurable<br>ROI</span></div>
-        </div>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <p class="body-text center-text">Hardware provided on a managed model.<br>No risk. Only results.</p>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-  <!-- Chapter 8: CTA -->
-  <section class="chapter chapter-final" data-chapter="8">
-    <div class="chapter-bg">
-      <img src="campus_transformation.png" alt="" class="bg-img">
-      <div class="bg-overlay final-overlay"></div>
-      <div class="floating-particles" id="ctaParticles"></div>
-    </div>
-    <div class="chapter-content">
-      <div class="spacer"></div>
-      <div class="narrative-block" data-anim="fade">
-        <h1 class="display-heading grand">Every student<br>deserves a career.</h1>
-        <p class="body-text center-text" style="margin-top:30px">Not just a degree.</p>
-      </div>
-      <div class="spacer-sm"></div>
-      <div class="narrative-block" data-anim="fade">
-        <div class="cta-block">
-          <p class="cta-tagline">Veducate transforms traditional education<br>into an outcome-driven placement ecosystem.</p>
-          <div class="cta-divider"></div>
-          <a href="#" class="cta-button">Start with a Pilot. See Real Results.</a>
-          <p class="cta-url">veducate.com</p>
-        </div>
-      </div>
-      <div class="spacer"></div>
-    </div>
-  </section>
-
-</div>
-
-<!-- Info Modal -->
-<div class="info-modal" id="infoModal">
-  <div class="info-content">
-    <button class="info-close" id="infoClose">✕</button>
-    <h2>About Veducate</h2>
-    <p>Veducate is a campus-to-career ecosystem designed for engineering colleges. It combines AI-powered learning, immersive engineering labs, and a complete career ecosystem to transform student placement outcomes.</p>
-    <br>
-    <p><a href="mailto:hello@veducate.com">hello@veducate.com</a></p>
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
   </div>
-</div>
+  <div class="hero-content">
+    <div class="hero-badge anim" data-delay="0">
+      <span class="badge-dot"></span>
+      Now Partnering with 50+ Engineering Colleges
+    </div>
+    <h1 class="hero-title anim" data-delay="100">
+      Transform Your Campus<br>Into a <span class="text-gradient">Placement Powerhouse</span>
+    </h1>
+    <p class="hero-sub anim" data-delay="200">
+      Veducate is the campus-to-career ecosystem that combines AI-powered learning,
+      immersive engineering labs, and direct recruiter access — delivering measurable
+      placement outcomes for your institution.
+    </p>
+    <div class="hero-actions anim" data-delay="300">
+      <a href="#pilot" class="btn btn-primary">
+        <span>Request Demo</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#solution" class="btn btn-ghost">
+        <span>See How It Works</span>
+      </a>
+    </div>
+    <div class="hero-stats anim" data-delay="400">
+      <div class="hero-stat">
+        <span class="hero-stat-num">3×</span>
+        <span class="hero-stat-label">Placement<br>Improvement</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">50+</span>
+        <span class="hero-stat-label">Partner<br>Colleges</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">10K+</span>
+        <span class="hero-stat-label">Students<br>Placed</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator anim" data-delay="600">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
 
-<script>
-// ========== PARTICLES ==========
-function createParticles(id, n) {
-  var c = document.getElementById(id); if (!c) return;
-  for (var i = 0; i < n; i++) {
-    var p = document.createElement('div'); p.className = 'fp';
-    p.style.left = Math.random()*100+'%'; p.style.top = (40+Math.random()*60)+'%';
-    p.style.animationDelay = Math.random()*10+'s'; p.style.animationDuration = (8+Math.random()*6)+'s';
-    p.style.width = p.style.height = (2+Math.random()*3)+'px'; c.appendChild(p);
-  }
-}
-createParticles('arrivalParticles', 25);
-createParticles('ctaParticles', 25);
+<!-- ===== PROBLEM ===== -->
+<section class="section section-problem" id="problem">
+  <div class="container">
+    <div class="section-label anim">The Problem</div>
+    <h2 class="section-title anim">
+      Engineering Education Is<br><span class="text-gradient">Broken</span>
+    </h2>
+    <p class="section-desc anim">
+      Every year, 1.5 million engineers graduate in India. But the majority leave
+      college without the skills industry demands — and institutions bear the cost.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card anim">
+        <div class="problem-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div class="problem-stat">67%</div>
+        <h3>Not Employable</h3>
+        <p>of engineering graduates lack the skills needed for any industry role</p>
+      </div>
+      <div class="problem-card anim">
+        <div class="problem-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="problem-stat">80%</div>
+        <h3>Theory-Only Learning</h3>
+        <p>of curriculum is disconnected from real-world engineering practice</p>
+      </div>
+      <div class="problem-card anim">
+        <div class="problem-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="problem-stat">₹2L+</div>
+        <h3>Wasted Per Student</h3>
+        <p>when graduates can't find placement and institutions lose credibility</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-// ========== SCROLL ANIMATIONS ==========
-var blocks = document.querySelectorAll('.narrative-block');
-var chapters = document.querySelectorAll('.chapter');
-var chapterNumEl = document.getElementById('chapterNum');
-var chapterProgressEl = document.querySelector('.chapter-progress');
-var totalCh = chapters.length;
-var circ = 2 * Math.PI * 28;
+<!-- ===== SOLUTION ===== -->
+<section class="section section-solution" id="solution">
+  <div class="container">
+    <div class="section-label anim">The Solution</div>
+    <h2 class="section-title anim">
+      One Ecosystem.<br><span class="text-gradient">Three Transformations.</span>
+    </h2>
+    <p class="section-desc anim">
+      Veducate replaces fragmented tools with a unified platform that takes students
+      from day one to day one of their career.
+    </p>
+  </div>
 
-function updateBlocks() {
-  var vh = window.innerHeight;
-  for (var i = 0; i < blocks.length; i++) {
-    var r = blocks[i].getBoundingClientRect();
-    if (r.top < vh*0.78 && r.bottom > vh*0.15) {
-      blocks[i].classList.add('visible'); blocks[i].classList.remove('exiting');
-    } else if (r.bottom <= vh*0.15) {
-      blocks[i].classList.remove('visible'); blocks[i].classList.add('exiting');
-    } else {
-      blocks[i].classList.remove('visible','exiting');
-    }
-  }
-}
+  <!-- Pillar 1 -->
+  <div class="pillar">
+    <div class="container pillar-inner">
+      <div class="pillar-text anim">
+        <div class="pillar-num">01</div>
+        <h3 class="pillar-title">AI-Powered<br>Learning Platform</h3>
+        <p class="pillar-desc">Coding practice with instant AI feedback. Auto-grading that frees faculty
+          to teach, not evaluate. Real-time dashboards that reveal every student's progress
+          and every opportunity to intervene.</p>
+        <ul class="pillar-features">
+          <li><span class="check">✓</span> Adaptive coding challenges</li>
+          <li><span class="check">✓</span> Automated assessment & grading</li>
+          <li><span class="check">✓</span> Faculty analytics dashboard</li>
+          <li><span class="check">✓</span> Real-time student tracking</li>
+        </ul>
+      </div>
+      <div class="pillar-visual anim">
+        <div class="pillar-img-wrap">
+          <img src="modern_dashboard.png" alt="AI Learning Dashboard" loading="lazy">
+          <div class="pillar-img-glow blue"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-function updateChapter() {
-  var cur = 1;
-  for (var i = 0; i < chapters.length; i++) {
-    if (chapters[i].getBoundingClientRect().top < window.innerHeight*0.5) cur = i+1;
-  }
-  chapterNumEl.textContent = cur;
-  chapterProgressEl.style.strokeDashoffset = circ - (cur/totalCh)*circ;
-}
+  <!-- Pillar 2 -->
+  <div class="pillar pillar-reverse">
+    <div class="container pillar-inner">
+      <div class="pillar-text anim">
+        <div class="pillar-num">02</div>
+        <h3 class="pillar-title">Immersive<br>Engineering Labs</h3>
+        <p class="pillar-desc">Students don't just read about jet engines — they explore one. Interactive
+          3D models of transformers, aircraft, and industrial systems make complex
+          engineering concepts tangible and unforgettable.</p>
+        <ul class="pillar-features">
+          <li><span class="check">✓</span> Interactive 3D engineering models</li>
+          <li><span class="check">✓</span> Hands-on virtual exploration</li>
+          <li><span class="check">✓</span> Hardware provided — zero burden</li>
+          <li><span class="check">✓</span> Curriculum-aligned experiences</li>
+        </ul>
+      </div>
+      <div class="pillar-visual anim">
+        <div class="pillar-img-wrap">
+          <img src="immersive_lab.png" alt="Immersive Lab Experience" loading="lazy">
+          <div class="pillar-img-glow purple"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-function updateKB() {
-  for (var i = 0; i < chapters.length; i++) {
-    var r = chapters[i].getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) chapters[i].classList.add('in-view');
-    else chapters[i].classList.remove('in-view');
-  }
-}
+  <!-- Pillar 3 -->
+  <div class="pillar">
+    <div class="container pillar-inner">
+      <div class="pillar-text anim">
+        <div class="pillar-num">03</div>
+        <h3 class="pillar-title">Career<br>Ecosystem</h3>
+        <p class="pillar-desc">From student profiles to managed internships and direct recruiter access —
+          Veducate creates a pipeline from campus to career, so your students don't
+          just graduate, they get hired.</p>
+        <ul class="pillar-features">
+          <li><span class="check">✓</span> Dynamic student portfolios</li>
+          <li><span class="check">✓</span> Managed internship programs</li>
+          <li><span class="check">✓</span> Direct recruiter network</li>
+          <li><span class="check">✓</span> Placement analytics & reporting</li>
+        </ul>
+      </div>
+      <div class="pillar-visual anim">
+        <div class="pillar-img-wrap">
+          <img src="student_placement.png" alt="Career Ecosystem" loading="lazy">
+          <div class="pillar-img-glow green"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-var ticking = false;
-window.addEventListener('scroll', function() {
-  if (!ticking) { requestAnimationFrame(function() { updateBlocks(); updateChapter(); updateKB(); ticking=false; }); ticking=true; }
-});
-updateBlocks(); updateChapter(); updateKB();
+<!-- ===== EXPERIENCE ===== -->
+<section class="section section-experience" id="experience">
+  <div class="container">
+    <div class="section-label anim">The Experience</div>
+    <h2 class="section-title anim">
+      Learning That Feels<br><span class="text-gradient">Like the Future</span>
+    </h2>
+    <p class="section-desc anim">
+      Step inside a jet engine. Rotate a transformer. Explore an aircraft from
+      wing to turbine. This is engineering education reimagined.
+    </p>
+    <div class="experience-showcase anim">
+      <div class="exp-img-container">
+        <img src="immersive_lab.png" alt="Interactive Engineering Experience" loading="lazy">
+        <div class="exp-overlay">
+          <div class="exp-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="9.5,7.5 16.5,12 9.5,16.5"/></svg>
+            <span>Interactive 3D Experience</span>
+          </div>
+        </div>
+      </div>
+      <div class="exp-features">
+        <div class="exp-feature">
+          <div class="exp-feature-icon">🔬</div>
+          <div><h4>Molecular-Level Detail</h4><p>Explore internal components invisible to the naked eye</p></div>
+        </div>
+        <div class="exp-feature">
+          <div class="exp-feature-icon">🎯</div>
+          <div><h4>Curriculum-Aligned</h4><p>Mapped to university syllabus for seamless integration</p></div>
+        </div>
+        <div class="exp-feature">
+          <div class="exp-feature-icon">📱</div>
+          <div><h4>Any Device, Anywhere</h4><p>Works on laptops, tablets, and provided hardware</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-// ========== INFO MODAL ==========
-document.getElementById('infoBtn').addEventListener('click', function() { document.getElementById('infoModal').classList.add('open'); });
-document.getElementById('infoClose').addEventListener('click', function() { document.getElementById('infoModal').classList.remove('open'); });
-document.getElementById('infoModal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+<!-- ===== OUTCOMES ===== -->
+<section class="section section-outcomes" id="outcomes">
+  <div class="container">
+    <div class="section-label anim">The Outcomes</div>
+    <h2 class="section-title anim">
+      Results That Speak<br><span class="text-gradient">For Themselves</span>
+    </h2>
+    <p class="section-desc anim">
+      We don't promise transformation — we measure it. Every metric, every placement,
+      every career launched is tracked and reported.
+    </p>
+    <div class="outcomes-grid">
+      <div class="outcome-card anim">
+        <div class="outcome-num" data-count="3">0</div>
+        <div class="outcome-suffix">×</div>
+        <p>Improvement in<br>placement rates</p>
+      </div>
+      <div class="outcome-card anim">
+        <div class="outcome-num" data-count="100">0</div>
+        <div class="outcome-suffix">%</div>
+        <p>Measurable ROI<br>for institutions</p>
+      </div>
+      <div class="outcome-card anim">
+        <div class="outcome-num" data-count="0">0</div>
+        <div class="outcome-suffix"></div>
+        <p class="outcome-zero">Infrastructure<br>burden on college</p>
+      </div>
+      <div class="outcome-card anim">
+        <div class="outcome-num" data-count="10000">0</div>
+        <div class="outcome-suffix">+</div>
+        <p>Students placed<br>into industry roles</p>
+      </div>
+    </div>
 
-// ========== AUTO-SCROLL ==========
-var autoOn = false, autoRAF = null, speed = 0.8;
+    <!-- Testimonial -->
+    <div class="testimonial anim">
+      <div class="testimonial-quote">"Veducate transformed our placement cell. In one year,
+        our placement rate went from 45% to 82%. The students are more confident,
+        the recruiters are more engaged, and our institution has never been stronger."</div>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">DR</div>
+        <div>
+          <div class="testimonial-name">Dr. Rajesh Kumar</div>
+          <div class="testimonial-role">Principal, Engineering College, Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-// Create play/pause button
-var btn = document.createElement('button');
-btn.id = 'autoPlayBtn';
-btn.innerHTML = '<svg class="pi" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><svg class="pa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="4" width="4" height="16"/><rect x="15" y="4" width="4" height="16"/></svg>';
-btn.style.cssText = 'position:fixed;bottom:40px;right:40px;z-index:100;width:56px;height:56px;border-radius:50%;border:1px solid rgba(212,175,55,0.4);background:rgba(10,10,10,0.7);backdrop-filter:blur(10px);color:#D4AF37;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.4s ease;';
-document.body.appendChild(btn);
+<!-- ===== PILOT CTA ===== -->
+<section class="section section-pilot" id="pilot">
+  <div class="container">
+    <div class="pilot-card anim">
+      <div class="pilot-glow"></div>
+      <div class="pilot-content">
+        <div class="section-label" style="color:rgba(100,160,255,0.8)">Get Started</div>
+        <h2 class="pilot-title">Start With a Pilot.<br><span class="text-gradient">See Real Results.</span></h2>
+        <p class="pilot-desc">
+          No long-term commitment. No infrastructure investment. Start with one department
+          and see measurable placement improvement within one semester.
+        </p>
+        <div class="pilot-steps">
+          <div class="pilot-step">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>Book a Demo</strong><br>15-min walkthrough of the platform</div>
+          </div>
+          <div class="pilot-step-arrow">→</div>
+          <div class="pilot-step">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong>Launch Pilot</strong><br>One department, one semester</div>
+          </div>
+          <div class="pilot-step-arrow">→</div>
+          <div class="pilot-step">
+            <div class="step-num">3</div>
+            <div class="step-text"><strong>See Results</strong><br>Measurable placement improvement</div>
+          </div>
+        </div>
+        <div class="pilot-actions">
+          <a href="#" class="btn btn-primary btn-lg">
+            <span>Request Demo</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:hello@veducate.com" class="btn btn-ghost">
+            <span>hello@veducate.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-function goScroll() {
-  autoOn = true;
-  btn.querySelector('.pi').style.display = 'none';
-  btn.querySelector('.pa').style.display = 'block';
-  function step() {
-    if (!autoOn) return;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (window.scrollY >= max - 2) { noScroll(); return; }
-    window.scrollBy(0, speed);
-    autoRAF = requestAnimationFrame(step);
-  }
-  autoRAF = requestAnimationFrame(step);
-}
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo"><span class="logo-v">V</span>educate</a>
+      <p>Transforming traditional education into an<br>outcome-driven placement ecosystem.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#solution">AI Learning</a>
+        <a href="#solution">Immersive Labs</a>
+        <a href="#solution">Career Ecosystem</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="mailto:hello@veducate.com">hello@veducate.com</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 Veducate. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
 
-function noScroll() {
-  autoOn = false;
-  btn.querySelector('.pi').style.display = 'block';
-  btn.querySelector('.pa').style.display = 'none';
-  if (autoRAF) { cancelAnimationFrame(autoRAF); autoRAF = null; }
-}
-
-function toggle() { if (autoOn) noScroll(); else goScroll(); }
-
-btn.addEventListener('click', toggle);
-window.addEventListener('wheel', function() { if (autoOn) noScroll(); }, {passive:true});
-window.addEventListener('touchmove', function() { if (autoOn) noScroll(); }, {passive:true});
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') document.getElementById('infoModal').classList.remove('open');
-  if (e.key === ' ') { e.preventDefault(); toggle(); }
-});
-
-// Auto-start after 3 seconds
-setTimeout(function() { if (window.scrollY < 10) goScroll(); }, 3000);
-console.log('Veducate auto-scroll loaded successfully');
-</script>
+<script src="script.js"></script>
 </body>
 </html>

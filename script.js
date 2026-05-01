@@ -1,171 +1,116 @@
-// ========== PARTICLES ==========
-function createParticles(containerId, count = 25) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('div');
-    p.className = 'fp';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.top = (40 + Math.random() * 60) + '%';
-    p.style.animationDelay = Math.random() * 10 + 's';
-    p.style.animationDuration = (8 + Math.random() * 6) + 's';
-    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
-    container.appendChild(p);
+/* =============================================
+   VEDUCATE — PREMIUM LANDING PAGE SCRIPTS
+   ============================================= */
+
+// ===== NAVBAR SCROLL =====
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function() {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== MOBILE NAV TOGGLE =====
+var navToggle = document.getElementById('navToggle');
+var navLinks = document.getElementById('navLinks');
+if (navToggle) {
+  navToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('open');
+  });
+}
+
+// ===== SCROLL ANIMATIONS =====
+var animEls = document.querySelectorAll('.anim');
+function checkAnims() {
+  var vh = window.innerHeight;
+  for (var i = 0; i < animEls.length; i++) {
+    var el = animEls[i];
+    var rect = el.getBoundingClientRect();
+    var delay = parseInt(el.getAttribute('data-delay')) || 0;
+    if (rect.top < vh * 0.88) {
+      setTimeout(function(e) { e.classList.add('visible'); }.bind(null, el), delay);
+    }
   }
 }
-createParticles('arrivalParticles');
-createParticles('ctaParticles');
+window.addEventListener('scroll', function() {
+  requestAnimationFrame(checkAnims);
+});
+// Initial check
+setTimeout(checkAnims, 100);
 
-// ========== SCROLL-TRIGGERED ANIMATIONS ==========
-const narrativeBlocks = document.querySelectorAll('.narrative-block');
-const chapters = document.querySelectorAll('.chapter');
-const chapterNum = document.getElementById('chapterNum');
-const chapterProgress = document.querySelector('.chapter-progress');
-const totalChapters = chapters.length;
-const circumference = 2 * Math.PI * 28; // ~176
-
-function updateNarrativeBlocks() {
-  const vh = window.innerHeight;
-  narrativeBlocks.forEach(block => {
-    const rect = block.getBoundingClientRect();
-    const enterThreshold = vh * 0.78;
-    const exitThreshold = vh * 0.15;
-
-    if (rect.top < enterThreshold && rect.bottom > exitThreshold) {
-      block.classList.add('visible');
-      block.classList.remove('exiting');
-    } else if (rect.bottom <= exitThreshold) {
-      block.classList.remove('visible');
-      block.classList.add('exiting');
-    } else {
-      block.classList.remove('visible', 'exiting');
+// ===== COUNTER ANIMATION =====
+var counted = false;
+function animateCounters() {
+  if (counted) return;
+  var cards = document.querySelectorAll('.outcome-num');
+  if (!cards.length) return;
+  var first = cards[0].getBoundingClientRect();
+  if (first.top > window.innerHeight) return;
+  counted = true;
+  cards.forEach(function(el) {
+    var target = parseInt(el.getAttribute('data-count'));
+    if (target === 0) { el.textContent = '0'; return; }
+    var duration = 2000;
+    var start = performance.now();
+    function tick(now) {
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(tick);
     }
+    requestAnimationFrame(tick);
   });
 }
+window.addEventListener('scroll', animateCounters);
 
-function updateChapterIndicator() {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPercent = Math.min(scrollTop / docHeight, 1);
-
-  // Find current chapter
-  let currentChapter = 1;
-  chapters.forEach((ch, i) => {
-    const rect = ch.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.5) {
-      currentChapter = i + 1;
+// ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile nav if open
+      if (navLinks) navLinks.classList.remove('open');
     }
   });
-
-  chapterNum.textContent = currentChapter;
-  const offset = circumference - (currentChapter / totalChapters) * circumference;
-  chapterProgress.style.strokeDashoffset = offset;
-}
-
-function updateKenBurns() {
-  chapters.forEach(ch => {
-    const rect = ch.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      ch.classList.add('in-view');
-    } else {
-      ch.classList.remove('in-view');
-    }
-  });
-}
-
-// Throttled scroll handler
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (!ticking) {
-    requestAnimationFrame(() => {
-      updateNarrativeBlocks();
-      updateChapterIndicator();
-      updateKenBurns();
-      ticking = false;
-    });
-    ticking = true;
-  }
 });
 
-// Initial call
-updateNarrativeBlocks();
-updateChapterIndicator();
-updateKenBurns();
+// ===== AUTO-SCROLL =====
+var autoOn = false, autoRAF = null, speed = 0.7;
+var btn = document.createElement('button');
+btn.className = 'auto-scroll-btn';
+btn.setAttribute('aria-label', 'Auto scroll');
+btn.innerHTML = '<svg class="pi" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><svg class="pa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="4" width="4" height="16"/><rect x="15" y="4" width="4" height="16"/></svg>';
+document.body.appendChild(btn);
 
-// ========== INFO MODAL ==========
-const infoBtn = document.getElementById('infoBtn');
-const infoModal = document.getElementById('infoModal');
-const infoClose = document.getElementById('infoClose');
-
-infoBtn.addEventListener('click', () => infoModal.classList.add('open'));
-infoClose.addEventListener('click', () => infoModal.classList.remove('open'));
-infoModal.addEventListener('click', (e) => {
-  if (e.target === infoModal) infoModal.classList.remove('open');
-});
-
-// ========== KEYBOARD ==========
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') infoModal.classList.remove('open');
-  if (e.key === ' ') { e.preventDefault(); toggleAutoScroll(); }
-});
-
-// ========== AUTO-SCROLL ==========
-let autoScrollActive = false;
-let autoScrollRAF = null;
-let scrollSpeed = 40; // pixels per frame (~48px/sec at 60fps)
-let userScrollTimeout = null;
-
-// Create play/pause button
-const playBtn = document.createElement('button');
-playBtn.id = 'autoScrollBtn';
-playBtn.className = 'auto-scroll-btn';
-playBtn.innerHTML = `<svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="4" width="4" height="16"/><rect x="15" y="4" width="4" height="16"/></svg>`;
-document.body.appendChild(playBtn);
-
-// Inject styles for the button
-const autoStyle = document.createElement('style');
-autoStyle.textContent = `
-.auto-scroll-btn{position:fixed;bottom:40px;right:40px;z-index:100;width:56px;height:56px;border-radius:50%;border:1px solid rgba(212,175,55,0.4);background:rgba(10,10,10,0.7);backdrop-filter:blur(10px);color:#D4AF37;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.4s ease}
-.auto-scroll-btn:hover{background:rgba(212,175,55,0.1);border-color:#D4AF37;transform:scale(1.05)}
-.auto-scroll-btn.playing .play-icon{display:none!important}
-.auto-scroll-btn.playing .pause-icon{display:block!important}
-.auto-scroll-btn:not(.playing) .play-icon{display:block!important}
-.auto-scroll-btn:not(.playing) .pause-icon{display:none!important}
-`;
-document.head.appendChild(autoStyle);
-
-function startAutoScroll() {
-  autoScrollActive = true;
-  playBtn.classList.add('playing');
+function goScroll() {
+  autoOn = true;
+  btn.querySelector('.pi').style.display = 'none';
+  btn.querySelector('.pa').style.display = 'block';
   function step() {
-    if (!autoScrollActive) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (window.scrollY >= maxScroll - 1) {
-      stopAutoScroll();
-      return;
-    }
-    window.scrollBy(0, scrollSpeed);
-    autoScrollRAF = requestAnimationFrame(step);
+    if (!autoOn) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= max - 2) { noScroll(); return; }
+    window.scrollBy(0, speed);
+    autoRAF = requestAnimationFrame(step);
   }
-  autoScrollRAF = requestAnimationFrame(step);
+  autoRAF = requestAnimationFrame(step);
 }
-
-function stopAutoScroll() {
-  autoScrollActive = false;
-  playBtn.classList.remove('playing');
-  if (autoScrollRAF) { cancelAnimationFrame(autoScrollRAF); autoScrollRAF = null; }
+function noScroll() {
+  autoOn = false;
+  btn.querySelector('.pi').style.display = 'block';
+  btn.querySelector('.pa').style.display = 'none';
+  if (autoRAF) { cancelAnimationFrame(autoRAF); autoRAF = null; }
 }
+function toggle() { if (autoOn) noScroll(); else goScroll(); }
 
-function toggleAutoScroll() {
-  if (autoScrollActive) stopAutoScroll(); else startAutoScroll();
-}
+btn.addEventListener('click', toggle);
+window.addEventListener('wheel', function() { if (autoOn) noScroll(); }, { passive: true });
+window.addEventListener('touchmove', function() { if (autoOn) noScroll(); }, { passive: true });
+document.addEventListener('keydown', function(e) {
+  if (e.key === ' ' && e.target === document.body) { e.preventDefault(); toggle(); }
+});
 
-playBtn.addEventListener('click', toggleAutoScroll);
+// Auto-start after 4s
+setTimeout(function() { if (window.scrollY < 10) goScroll(); }, 4000);
 
-// Pause on manual scroll (wheel/touch)
-let isAutoScrolling = false;
-window.addEventListener('wheel', () => { if (autoScrollActive) stopAutoScroll(); }, { passive: true });
-window.addEventListener('touchmove', () => { if (autoScrollActive) stopAutoScroll(); }, { passive: true });
-
-// Auto-start after 3 seconds
-setTimeout(() => { if (window.scrollY < 10) startAutoScroll(); }, 3000);
+console.log('Veducate Premium v2.0 loaded');
